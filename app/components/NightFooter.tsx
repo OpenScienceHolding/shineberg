@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TrackedLink } from "./TrackedLink";
 
 export function NightFooter({
@@ -34,6 +35,12 @@ export function NightFooter({
           >
             Facebook
           </a>
+          <Link href="/contact" className="hover:text-bone">
+            Contact
+          </Link>
+          <Link href="/privacy" className="hover:text-bone">
+            Privacy
+          </Link>
           <TrackedLink
             href="mailto:sharon@shineberg.com"
             className="hover:text-bone"

@@ -1,18 +1,21 @@
 import { faqsFromPost, type Post } from "./posts";
-import { SITE_URL } from "./site";
-import { SHARON_ID } from "./work-with-me";
+import { SHARON_ID, SITE_URL } from "./site";
 
 export function jsonLdScript(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-/** Same Person node already published on /how-to-work. Profiles only. */
+export const PERSON_DESCRIPTION =
+  "Sharon Shineberg is an entrepreneur and advisor based in Ramat Gan, Israel, who works with founders, teams and executives from day one - combining strategic analysis with hands-on building. He founded a market research business, the micro-video social network Mela and the AI company lezel, and co-founded the fintech startup Feezback, and now runs Reef TRH, an AI strategy and execution agency, with Raviv. His current ventures also include The Last Founder podcast and unschool.live.";
+
+/** The Person node, shared by every page that publishes one. */
 export const personJsonLd = {
   "@type": "Person",
   "@id": SHARON_ID,
   name: "Sharon Shineberg",
   url: SITE_URL,
   jobTitle: "Advisor and companion to ventures from day one",
+  description: PERSON_DESCRIPTION,
   sameAs: [
     "https://www.linkedin.com/in/sharonshineberg/",
     "https://www.facebook.com/shinebergsharon",
