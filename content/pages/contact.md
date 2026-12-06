@@ -13,7 +13,7 @@ If you use your own agent, you can connect it to mine. See [Talk to my agent](/a
 
 ## Email me directly
 
-Write to [sharon@shineberg.com](mailto:sharon@shineberg.com). I read every message myself, so I may take longer to answer than my agent does.
+Write to [sharon@shineberg.com](mailto:sharon@shineberg.com).
 
 ## Book a meeting
 
@@ -29,4 +29,4 @@ Reef TRH, the agency I run with Raviv, handles AI strategy and execution for com
 
 ## Where I am
 
-I am based in Ramat Gan, Israel, and I work with founders, teams and executives remotely and in person.
+I am based in Ramat Gan, Israel, and I work with founders, teams and executives facing uncertainty - combining strategic analysis with hands-on building.

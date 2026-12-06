@@ -54,7 +54,7 @@ describe("proxy", () => {
     expect(rewriteOf(run("/", "text/markdown", "POST"))).toBeNull();
   });
 
-  it("marks negotiable HTML responses with Vary: Accept", () => {
+  it("sets Vary: Accept on the proxy pass-through (Next may replace it on static pages)", () => {
     expect(run("/", "text/html").headers.get("vary")).toBe("Accept");
   });
 });

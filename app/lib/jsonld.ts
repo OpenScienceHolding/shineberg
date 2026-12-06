@@ -6,7 +6,7 @@ export function jsonLdScript(data: unknown): string {
 }
 
 export const PERSON_DESCRIPTION =
-  "Sharon Shineberg is an entrepreneur and advisor based in Ramat Gan, Israel, who works with founders, teams and executives from day one - combining strategic analysis with hands-on building. He founded ventures in market research, micro-video social (Mela), fintech (Feezback) and AI (lezel), and now runs Reef TRH, an AI strategy and execution agency, with Raviv. His current ventures also include The Last Founder podcast and unschool.live.";
+  "Sharon Shineberg is an entrepreneur and advisor based in Ramat Gan, Israel, who works with founders, teams and executives from day one - combining strategic analysis with hands-on building. He founded a market research business, the micro-video social network Mela and the AI company lezel, and co-founded the fintech startup Feezback, and now runs Reef TRH, an AI strategy and execution agency, with Raviv. His current ventures also include The Last Founder podcast and unschool.live.";
 
 /** The Person node, shared by every page that publishes one. */
 export const personJsonLd = {
