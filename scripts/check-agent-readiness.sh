@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Checks the agent-readiness endpoints of a running deployment.
 # Usage: scripts/check-agent-readiness.sh [base-url]   (default http://localhost:3000)
+# For a protected Vercel preview, set VERCEL_CURL=1 to go through `vercel curl`.
 set -uo pipefail
 
 BASE="${1:-http://localhost:3000}"
@@ -16,7 +17,11 @@ fail() { printf '  FAIL %s\n' "$1"; fails=$((fails + 1)); }
 
 # fetch <path> <accept> -> sets status, ctype, vary, body file
 fetch() {
-  "${CURL[@]}" -o "$tmp/body" -D "$tmp/head" -H "Accept: $2" "$BASE$1" || true
+  if [[ -n "${VERCEL_CURL:-}" ]]; then
+    vercel curl "$1" --deployment "$BASE" -- -sS --max-time 20 -o "$tmp/body" -D "$tmp/head" -H "Accept: $2" >/dev/null 2>&1 || true
+  else
+    "${CURL[@]}" -o "$tmp/body" -D "$tmp/head" -H "Accept: $2" "$BASE$1" || true
+  fi
   status="$(awk 'toupper($1) ~ /^HTTP/ {s=$2} END {print s}' "$tmp/head")"
   ctype="$(grep -i '^content-type:' "$tmp/head" | tail -1 | cut -d' ' -f2- | tr -d '\r')"
   vary="$(grep -i '^vary:' "$tmp/head" | cut -d' ' -f2- | tr -d '\r' | paste -sd, -)"
