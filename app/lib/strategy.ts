@@ -1,4 +1,4 @@
-import { SHARON_ID } from "./work-with-me";
+import { personJsonLd } from "./jsonld";
 import { SITE_URL } from "./site";
 
 export const STRATEGY_PATH = "/strategy";
@@ -113,12 +113,7 @@ export const strategyServiceJsonLd = {
   serviceType: "Strategy consulting",
   url: STRATEGY_URL,
   description: strategyDescription,
-  provider: {
-    "@type": "Person",
-    "@id": SHARON_ID,
-    name: "Sharon Shineberg",
-    url: SITE_URL,
-  },
+  provider: personJsonLd,
 };
 
 export const strategyFaqJsonLd = {

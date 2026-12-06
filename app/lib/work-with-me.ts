@@ -1,7 +1,7 @@
-import { SITE_URL } from "./site";
+import { personJsonLd } from "./jsonld";
+import { SHARON_ID, SITE_URL } from "./site";
 
-/** Same Person node the site already publishes. */
-export const SHARON_ID = `${SITE_URL}/#sharon`;
+export { SHARON_ID };
 
 export type Offer = {
   id: string;
@@ -72,17 +72,7 @@ export function offerById(id: string): Offer {
 export const workWithMeJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": SHARON_ID,
-      name: "Sharon Shineberg",
-      url: SITE_URL,
-      jobTitle: "Advisor and companion to ventures from day one",
-      sameAs: [
-        "https://www.linkedin.com/in/sharonshineberg/",
-        "https://www.facebook.com/shinebergsharon",
-      ],
-    },
+    personJsonLd,
     {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/how-to-work#service`,
