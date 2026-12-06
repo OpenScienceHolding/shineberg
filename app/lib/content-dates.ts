@@ -15,6 +15,8 @@ export const PAGE_SOURCE: Record<string, string> = {
   "/lonoda": "app/lonoda/page.tsx",
   "/blog": "app/blog/page.tsx",
   "/book": "app/book/page.tsx",
+  "/contact": "content/pages/contact.md",
+  "/privacy": "content/pages/privacy.md",
 };
 
 export const GUIDE_SOURCE = PAGE_SOURCE["/guide"];
